@@ -17,7 +17,7 @@ function App() {
   const currentTranscriptRef = useRef<{ role: "user" | "assistant"; content: string } | null>(null);
   const sendMessageRef = useRef<((message: Message) => void) | null>(null);
 
-  const { isCapturing, startCapture, stopCapture, stopPlayback, playAudio, audioLevel, sampleRate } =
+  const { isCapturing, startCapture, stopCapture, stopPlayback, playAudio, audioLevel } =
     useAudioStream();
 
   // Store callback to start audio capture (used when XAI is ready)

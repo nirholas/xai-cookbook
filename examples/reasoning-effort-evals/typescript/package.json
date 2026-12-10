@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@xai-official/sdk": "0.2.2",
-    "zod": "4.6.5"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^24.5.0",
