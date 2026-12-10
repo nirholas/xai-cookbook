@@ -1,0 +1,25 @@
+{
+  "name": "grok-shorts",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=../../../.env --experimental-strip-types --no-warnings=ExperimentalWarning src/index.ts",
+    "web": "node --env-file-if-exists=../../../.env --experimental-strip-types --no-warnings=ExperimentalWarning src/server.ts",
+    "shorts": "node --env-file-if-exists=../../../.env --experimental-strip-types --no-warnings=ExperimentalWarning src/cli.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.0.10",
+    "@xai-official/sdk": "0.2.3",
+    "gsap": "3.15.0",
+    "hyperframes": "0.8.190",
+    "roughjs": "4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Example front matter",
+  "description": "The block between --- lines at the top of every examples/<name>/README.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "description", "type", "level", "languages", "capabilities", "authors", "date"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seo_title": {
+      "description": "A longer title for the example's page on docs.x.ai, shown in search results and the browser tab: the job people search for first, then the Grok API or Grok Imagine, in title case like the other docs pages. The page heading, the docs cards, and the README catalog keep the short title.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 75
+    },
+    "description": {
+      "description": "One sentence on what someone will learn or build. Shown in the README catalog and used as the docs page's meta description, so it has to fit in 160 characters.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "type": {
+      "description": "recipe: one concept, short. guide: an end-to-end walkthrough. app: a complete project you run.",
+      "enum": ["recipe", "guide", "app"]
+    },
+    "level": {
+      "enum": ["beginner", "intermediate", "advanced"]
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/language" }
+    },
+    "code": {
+      "description": "Where each language's code lives, relative to the example folder. Defaults to a folder named after the language, like python/.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/language" },
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "notebook": {
+      "description": "Path to the example's notebook, relative to the example folder. The docs site renders the notebook when there is one, and the README otherwise.",
+      "type": "string",
+      "pattern": "\\.ipynb$"
+    },
+    "cover": {
+      "description": "Cover image, relative to the example folder.",
+      "type": "string"
+    },
+    "video": {
+      "description": "A short MP4 of the example running, as an https URL. docs.x.ai plays it under the title of the example's page.",
+      "type": "string",
+      "pattern": "^https://\\S+\\.mp4$"
+    },
+    "icon": {
+      "description": "Icon on the example's card on docs.x.ai. The docs site maps each name to an icon in its design system.",
+      "enum": [
+        "bar-chart",
+        "briefcase",
+        "browser",
+        "bug",
+        "checkmark-circle",
+        "clipboard-check",
+        "clock",
+        "code",
+        "coins",
+        "database",
+        "document-search",
+        "film",
+        "histogram",
+        "line-chart",
+        "microphone",
+        "network",
+        "newspaper",
+        "person",
+        "phone",
+        "photo-person",
+        "receipt",
+        "shield-check",
+        "sliders",
+        "smartphone",
+        "sound",
+        "star",
+        "text-highlight",
+        "toolbox",
+        "translate",
+        "video"
+      ]
+    },
+    "hide_from_docs": {
+      "description": "Leave the example out of registry.yaml, so docs.x.ai doesn't show it. It stays in the README catalog.",
+      "type": "boolean"
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "chat",
+          "streaming",
+          "function-calling",
+          "structured-output",
+          "reasoning",
+          "image-understanding",
+          "image-generation",
+          "video-generation",
+          "voice",
+          "text-to-speech",
+          "speech-to-text",
+          "x-data",
+          "web-search",
+          "code-execution",
+          "collections",
+          "mcp",
+          "tool-search",
+          "shell",
+          "multi-agent",
+          "files",
+          "batch",
+          "prompt-caching",
+          "compaction"
+        ]
+      }
+    },
+    "models": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "env": {
+      "description": "Environment variables the example needs.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" }
+    },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "date": {
+      "description": "When the example was first published, as YYYY-MM-DD.",
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "$defs": {
+    "language": {
+      "enum": ["python", "typescript", "swift", "kotlin"]
+    }
+  }
+}
